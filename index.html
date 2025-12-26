@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Happy Birthday Darshini 🎂</title>
+
+  <style>
+    body {
+      background: linear-gradient(to bottom right, #ffd6e8, #ffeef6);
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 20px;
+      color: #4a004a;
+      overflow-x: hidden;
+    }
+
+    h1 {
+      font-size: 48px;
+    }
+
+    h2 {
+      color: #7a0066;
+      margin-top: 30px;
+    }
+
+    .card {
+      background: white;
+      padding: 25px;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+      margin: 30px auto;
+      max-width: 750px;
+    }
+
+    #letter {
+      font-size: 18px;
+      line-height: 1.7;
+      min-height: 220px;
+      white-space: pre-line;
+    }
+
+    button {
+      background-color: #ff69b4;
+      color: white;
+      border: none;
+      padding: 15px 25px;
+      font-size: 16px;
+      border-radius: 30px;
+      cursor: pointer;
+      margin-top: 15px;
+    }
+
+    button:hover {
+      background-color: #ff1493;
+    }
+
+    #countdown {
+      font-size: 28px;
+      font-weight: bold;
+      color: #b30059;
+    }
+
+    .heart {
+      position: fixed;
+      color: #ff4d88;
+      font-size: 20px;
+      animation: floatUp 6s linear infinite;
+      opacity: 0.8;
+      pointer-events: none;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(100vh);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-10vh);
+        opacity: 0;
+      }
+    }
+
+    #counter {
+      font-size: 26px;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>🎉 Happy Birthday Darshini 🎉</h1>
+  <p>To my favorite sugar mommy 💖</p>
+
+  <div class="card">
+    <h2>💌 A Letter for You</h2>
+    <div id="letter"></div>
+
+    <button onclick="alert('I hope your birthday is magical 🎂✨')">
+      Click me!
+    </button>
+  </div>
+
+  <div class="card">
+    <h2>🎵 Your Song</h2>
+    <p>Click to listen to your song 💕</p>
+
+    <button onclick="window.open('https://www.youtube.com/watch?v=-BjZmE2gtdo')">
+      ▶ Play Lover
+    </button>
+  </div>
+
+  <div class="card">
+    <h2>⏳ Countdown to Your Birthday</h2>
+    <div id="countdown"></div>
+  </div>
+
+  <div class="card">
+    <h2>😭😂 Sugar Mommy Appreciation Counter</h2>
+    <p>Number of times you’ve spoiled me:</p>
+    <div id="counter">0 💖</div>
+    <button onclick="increaseCounter()">+1 Appreciation</button>
+  </div>
+
+  <script>
+    /* Typing Letter Effect */
+    const letterText = `Happy Birthday.
+I just wanted to tell you how grateful I am to have you in my life.
+Meeting you in college and becoming friends with you has been really special for me.
+
+You’re such a sweet and loving person, and the way you manage being our CR while still caring about everyone says a lot about you.
+
+I know you act angry sometimes, but deep down you’re one of the kindest people I know.
+Thank you for always taking care of me (yes, my favorite sugar mommy).
+I’ll keep reminding you to take your meds on time, always.
+
+I hope this year brings you happiness, good health, and everything you deserve.
+I’m really lucky to have you.`;
+
+    let index = 0;
+    function typeLetter() {
+      if (index < letterText.length) {
+        document.getElementById("letter").innerHTML += letterText.charAt(index);
+        index++;
+        setTimeout(typeLetter, 40);
+      }
+    }
+    typeLetter();
+
+    /* Floating Hearts */
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.innerHTML = "💖";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = (Math.random() * 20 + 10) + "px";
+      document.body.appendChild(heart);
+
+      setTimeout(() => heart.remove(), 6000);
+    }
+    setInterval(createHeart, 400);
+
+    /* Countdown Timer */
+    function updateCountdown() {
+      const now = new Date();
+      let year = now.getFullYear();
+      let birthday = new Date(year, 11, 27);
+
+      if (now > birthday) {
+        birthday = new Date(year + 1, 11, 27);
+      }
+
+      const diff = birthday - now;
+      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const m = Math.floor((diff / (1000 * 60)) % 60);
+      const s = Math.floor((diff / 1000) % 60);
+
+      document.getElementById("countdown").innerHTML =
+        `${d} Days ${h} Hours ${m} Minutes ${s} Seconds 💕`;
+    }
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+
+    /* Sugar Mommy Counter */
+    let count = 0;
+    function increaseCounter() {
+      count++;
+      document.getElementById("counter").innerHTML = count + " 💖";
+    }
+  </script>
+
+</body>
+</html>
